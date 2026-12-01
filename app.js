@@ -148,7 +148,7 @@ function setupCatalog(items, type) {
   const count = document.querySelector("#results-count");
   const message = document.querySelector("#load-message");
   const emptyCatalogMessage = type === "blog"
-    ? "Ainda não há publicações no Blog. Adicione conteúdos em data/blog.json."
+    ? "Ainda não há publicações no Blog."
     : "Ainda não há projetos cadastrados.";
 
   const categories = [...new Set(items.map((item) => item.category))]
