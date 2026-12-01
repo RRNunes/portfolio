@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E-books, artigos, tutoriais, estudos e materiais educativos de Katyanne Nunes.">
+  <meta name="theme-color" content="#101820">
+  <title>Blog | Katyanne Nunes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="page-header">
+    <a class="eyebrow" href="index.html">Portfólio de Katyanne Nunes</a>
+    <h1>Blog</h1>
+    <p>E-books, trabalhos de extensão universitária, artigos, tutoriais, estudos e materiais educativos.</p>
+  </header>
+
+  <nav class="main-nav" aria-label="Navegação principal">
+    <a href="index.html">Sobre</a>
+    <a class="is-current" href="blog.html" aria-current="page">Blog</a>
+    <a href="projetos.html">Projetos</a>
+  </nav>
+
+  <main id="conteudo" class="page-content">
+    <section class="projects-section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <p class="eyebrow">Leituras e materiais</p>
+        <h2 id="catalog-title">Publicações</h2>
+        <p>Conteúdos organizados por categoria, para leitura e consulta.</p>
+      </div>
+
+      <div class="project-controls">
+        <div class="field-group">
+          <label for="content-search">Buscar no Blog</label>
+          <input id="content-search" type="search" placeholder="Buscar artigos, estudos..." autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label for="category-filter">Filtrar por categoria</label>
+          <select id="category-filter">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <p class="load-message" id="load-message" role="status" hidden></p>
+      <div class="project-grid" id="content-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Katyanne Nunes. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

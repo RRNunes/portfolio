@@ -1,0 +1,46 @@
+[
+  {
+    "id": "vinyl-shelf",
+    "title": "Vinyl Shelf - CRM",
+    "description": "Este projeto simula uma loja de discos usando a plataforma Salesforce. O objetivo é demonstrar habilidades práticas com Apex, LWC, integrações externas, automações declarativas e ferramentas de desenvolvimento modernas como Git e Salesforce CLI. Em progresso.",
+    "category": "Salesforce",
+    "technologies": ["Salesforce", "Apex", "LWC", "Git", "Salesforce CLI"],
+    "date": "",
+    "image": "arquivos/projeto4.jpg",
+    "imageAlt": "Imagem do projeto Vinyl Shelf",
+    "url": "https://github.com/RRNunes/VinylShelf"
+  },
+  {
+    "id": "agenda-de-contatos",
+    "title": "Agenda de Contatos",
+    "description": "Este é um projetinho simples para fins de fixar conhecimentos sobre JDBC para praticar a conexão com bancos de dados, manipulação de dados e o básico de persistência. A aplicação Agenda de Contatos desenvolvido em Java utilizando JDBC para a conexão com o banco de dados PostgreSQL.",
+    "category": "Java e banco de dados",
+    "technologies": ["Java", "JDBC", "PostgreSQL"],
+    "date": "",
+    "image": "arquivos/projeto3.jpg",
+    "imageAlt": "Imagem do projeto Agenda de Contatos",
+    "url": "https://github.com/RRNunes/agenda-de-contatos"
+  },
+  {
+    "id": "gerador-de-senha",
+    "title": "Gerador de Senha",
+    "description": "Projeto pessoal para fins de estudos. O projeto é um gerador de senhas seguras utilizando Java, Spring, HTML, CSS e JavaScript. O gerador permite ao usuário definir parâmetros como comprimento da senha e tipos de caracteres (letras, números, caracteres especiais). Este projeto é uma aplicação full-stack de gerador de senhas, utilizando Java com Spring Boot no backend e HTML, CSS e JavaScript no frontend.",
+    "category": "Java e segurança",
+    "technologies": ["Java", "Spring Boot", "HTML", "CSS", "JavaScript"],
+    "date": "",
+    "image": "arquivos/projeto1.jpg",
+    "imageAlt": "Imagem do projeto Gerador de Senha",
+    "url": "https://github.com/RRNunes/passwordgenerator"
+  },
+  {
+    "id": "api-rest-spring-boot",
+    "title": "Publicando Sua API REST na Nuvem Usando Spring Boot 3, Java 17 e Railway",
+    "description": "Decidi criar minha própria aplicação API-REST, não replicar o exemplo dado em aula, melhorar inventário de produtos que criei para o desafio anterior aplicando tudo o que foi sugerido em aula para uma aplicação mais robusta, documentada com UML e Swagger, publicada na nuvem usando Railway e PostgreSQL e também utilizei Docker. Se precisar de mais detalhes em qualquer uma das etapas, sinta-se à vontade para perguntar!",
+    "category": "APIs e cloud",
+    "technologies": ["Spring Boot 3", "Java 17", "Railway", "PostgreSQL", "Swagger", "Docker"],
+    "date": "",
+    "image": "arquivos/projeto2.jpg",
+    "imageAlt": "Imagem do projeto de API REST",
+    "url": "https://github.com/RRNunes/DIO-api-rest/blob/main/README.md"
+  }
+]
