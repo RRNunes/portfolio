@@ -11,19 +11,38 @@ function isCatalogItem(item, type) {
     && typeof item.title === "string"
     && typeof item.description === "string"
     && typeof item.category === "string"
-    && typeof item.date === "string"
-    && typeof item.image === "string"
-    && /^arquivos\/[a-zA-Z0-9._-]+$/.test(item.image)
-    && typeof item.imageAlt === "string"
-    && typeof item.url === "string";
+    && typeof item.date === "string";
 
   if (!isValidItem) return false;
+  const hasImage = item.image === undefined && item.imageAlt === undefined
+    || typeof item.image === "string"
+      && /^arquivos\/[a-zA-Z0-9._-]+$/.test(item.image)
+      && typeof item.imageAlt === "string";
+  const hasValidDetails = item.details === undefined
+    || Array.isArray(item.details)
+      && item.details.every((detail) => detail
+        && typeof detail.label === "string"
+        && typeof detail.value === "string");
+
   if (type === "projetos") {
-    return Array.isArray(item.technologies)
+    return hasImage
+      && hasValidDetails
+      && typeof item.url === "string"
+      && Array.isArray(item.technologies)
       && item.technologies.every((technology) => typeof technology === "string")
       && (item.demoUrl === undefined || typeof item.demoUrl === "string");
   }
-  return type === "blog";
+  return type === "blog"
+    && hasImage
+    && hasValidDetails
+    && (item.file === undefined || item.url === undefined)
+    && (typeof item.file === "string" && /^arquivos\/[a-zA-Z0-9._-]+$/.test(item.file)
+      || typeof item.url === "string")
+    && (item.evaluationUrl === undefined || typeof item.evaluationUrl === "string");
+}
+
+function catalogItemUrl(item) {
+  return item.file || safeExternalUrl(item.url);
 }
 
 function safeExternalUrl(value) {
@@ -51,7 +70,9 @@ async function loadCatalog(type) {
   }
 
   for (const item of items) {
-    safeExternalUrl(item.url);
+    if (item.file) catalogItemUrl(item);
+    else safeExternalUrl(item.url);
+    if (item.evaluationUrl) safeExternalUrl(item.evaluationUrl);
     if (item.demoUrl) safeExternalUrl(item.demoUrl);
   }
   return items;
@@ -79,14 +100,16 @@ function createCatalogCard(item, type) {
   const card = document.createElement("article");
   card.className = "project-card";
 
-  const image = document.createElement("img");
-  image.src = item.image;
-  image.alt = item.imageAlt;
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.width = 640;
-  image.height = 360;
-  card.append(image);
+  if (item.image) {
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.imageAlt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.width = 640;
+    image.height = 360;
+    card.append(image);
+  }
 
   const content = document.createElement("div");
   content.className = "project-card-content";
@@ -104,13 +127,13 @@ function createCatalogCard(item, type) {
 
   const date = document.createElement("p");
   date.className = "project-date";
-  date.textContent = item.date || "Data não informada";
+  date.textContent = item.date;
 
   content.append(category, title, description);
+  if (item.date) content.append(date);
   if (type === "projetos") {
     content.append(createTechnologyList(item.technologies));
   }
-  content.append(date);
 
   const actions = document.createElement("div");
   actions.className = "project-actions";
@@ -121,11 +144,27 @@ function createCatalogCard(item, type) {
   actions.append(detailLink);
 
   const externalLink = document.createElement("a");
-  externalLink.href = safeExternalUrl(item.url);
-  externalLink.target = "_blank";
-  externalLink.rel = "noopener noreferrer";
-  externalLink.textContent = type === "blog" ? "Ler / acessar material" : "Ver código-fonte";
-  actions.append(externalLink);
+  externalLink.href = type === "blog" ? catalogItemUrl(item) : safeExternalUrl(item.url);
+  if (!item.file || type === "projetos") {
+    externalLink.target = "_blank";
+    externalLink.rel = "noopener noreferrer";
+  }
+  externalLink.textContent = type === "blog"
+    ? item.file ? "Ler e baixar o e-book (PDF)" : "Ler / acessar material"
+    : "Ver código-fonte";
+  if (type === "blog" && item.file) externalLink.className = "button-primary";
+  if (type === "blog" && item.file) actions.prepend(externalLink);
+  else actions.append(externalLink);
+
+  if (type === "blog" && item.evaluationUrl) {
+    const evaluationLink = document.createElement("a");
+    evaluationLink.className = "evaluation-button";
+    evaluationLink.href = safeExternalUrl(item.evaluationUrl);
+    evaluationLink.target = "_blank";
+    evaluationLink.rel = "noopener noreferrer";
+    evaluationLink.textContent = "Avaliar o e-book";
+    actions.append(evaluationLink);
+  }
 
   if (type === "projetos" && item.demoUrl) {
     const demoLink = document.createElement("a");
@@ -172,6 +211,7 @@ function setupCatalog(items, type) {
     });
 
     grid.replaceChildren(...filtered.map((item) => createCatalogCard(item, type)));
+    grid.classList.toggle("is-single-item", filtered.length === 1);
     count.textContent = `${filtered.length} ${filtered.length === 1 ? "item encontrado" : "itens encontrados"}`;
     if (items.length === 0) {
       setMessage(message, emptyCatalogMessage);
@@ -199,13 +239,17 @@ function setupDetail(items, type) {
     return;
   }
 
-  const image = document.createElement("img");
-  image.className = "detail-image";
-  image.src = item.image;
-  image.alt = item.imageAlt;
-  image.width = 960;
-  image.height = 540;
-  image.fetchPriority = "high";
+  const content = [];
+  if (item.image) {
+    const image = document.createElement("img");
+    image.className = "detail-image";
+    image.src = item.image;
+    image.alt = item.imageAlt;
+    image.width = 960;
+    image.height = 540;
+    image.fetchPriority = "high";
+    content.push(image);
+  }
 
   const category = document.createElement("p");
   category.className = "project-category";
@@ -216,13 +260,30 @@ function setupDetail(items, type) {
 
   const date = document.createElement("p");
   date.className = "project-date";
-  date.textContent = item.date || "Data não informada";
+  date.textContent = item.date;
 
   const description = document.createElement("p");
   description.className = "detail-description";
   description.textContent = item.description;
 
-  const content = [image, category, title, date, description];
+  content.push(category, title);
+  if (item.date) content.push(date);
+  content.push(description);
+  if (item.details) {
+    const details = document.createElement("dl");
+    details.className = "publication-details";
+    for (const entry of item.details) {
+      const group = document.createElement("div");
+      const label = document.createElement("dt");
+      label.textContent = entry.label;
+      const value = document.createElement("dd");
+      value.textContent = entry.value;
+      group.append(label, value);
+      details.append(group);
+    }
+    content.push(details);
+  }
+
   if (type === "projetos") {
     content.push(createTechnologyList(item.technologies, "detail-technologies"));
   }
@@ -231,10 +292,14 @@ function setupDetail(items, type) {
   actions.className = "project-actions";
   const externalLink = document.createElement("a");
   externalLink.className = "button-primary";
-  externalLink.href = safeExternalUrl(item.url);
-  externalLink.target = "_blank";
-  externalLink.rel = "noopener noreferrer";
-  externalLink.textContent = type === "blog" ? "Acessar conteúdo completo" : "Ver código-fonte";
+  externalLink.href = type === "blog" ? catalogItemUrl(item) : safeExternalUrl(item.url);
+  if (!item.file || type === "projetos") {
+    externalLink.target = "_blank";
+    externalLink.rel = "noopener noreferrer";
+  }
+  externalLink.textContent = type === "blog"
+    ? item.file ? "Ler e baixar o e-book (PDF)" : "Acessar conteúdo completo"
+    : "Ver código-fonte";
   actions.append(externalLink);
 
   if (type === "projetos" && item.demoUrl) {
@@ -247,6 +312,53 @@ function setupDetail(items, type) {
   }
 
   content.push(actions);
+  if (type === "blog" && item.evaluationUrl) {
+    const evaluation = document.createElement("aside");
+    evaluation.className = "evaluation-panel";
+    evaluation.setAttribute("aria-labelledby", "evaluation-title");
+
+    const heading = document.createElement("div");
+    heading.className = "evaluation-heading";
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "evaluation-icon");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    const iconPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    iconPath.setAttribute("d", "M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z");
+    iconPath.setAttribute("stroke", "currentColor");
+    iconPath.setAttribute("stroke-width", "1.7");
+    iconPath.setAttribute("stroke-linejoin", "round");
+    const iconLines = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    iconLines.setAttribute("d", "M14 3.75v4h4M8.5 12h7M8.5 15.5h7");
+    iconLines.setAttribute("stroke", "currentColor");
+    iconLines.setAttribute("stroke-width", "1.7");
+    iconLines.setAttribute("stroke-linecap", "round");
+    icon.append(iconPath, iconLines);
+
+    const evaluationTitle = document.createElement("h2");
+    evaluationTitle.id = "evaluation-title";
+    evaluationTitle.textContent = "Sua opinião é importante!";
+    heading.append(icon, evaluationTitle);
+
+    const evaluationDescription = document.createElement("p");
+    evaluationDescription.textContent = "Você leu o e-book Navegando com Segurança? Sua opinião é muito importante! Responda a uma breve avaliação e ajude a melhorar iniciativas de educação digital e prevenção de golpes na comunidade.";
+
+    const evaluationLink = document.createElement("a");
+    evaluationLink.className = "evaluation-button";
+    evaluationLink.href = safeExternalUrl(item.evaluationUrl);
+    evaluationLink.target = "_blank";
+    evaluationLink.rel = "noopener noreferrer";
+    evaluationLink.textContent = "Avaliar o e-book ↗";
+
+    const evaluationNote = document.createElement("p");
+    evaluationNote.className = "evaluation-note";
+    evaluationNote.textContent = "A participação é voluntária. Sua resposta ajuda a avaliar a clareza, a compreensão e a utilidade do material educativo.";
+
+    evaluation.append(heading, evaluationDescription, evaluationLink, evaluationNote);
+    content.push(evaluation);
+  }
+
   container.replaceChildren(...content);
   document.title = `${item.title} | ${type === "blog" ? "Blog" : "Projetos"} | Katyanne Nunes`;
 }

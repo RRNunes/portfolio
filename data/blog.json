@@ -1,10 +1,25 @@
 [
   {
-    "titulo": "Meu primeiro projeto",
-    "categoria": "Desenvolvimento",
-    "data": "2026-12-01",
-    "descricao": "Descrição do projeto",
-    "imagem": "assets/images/projeto.jpg",
-    "link": "projects/meu-projeto.html"
+    "id": "navegando-com-seguranca",
+    "title": "Navegando com Segurança",
+    "description": "Guia Prático de Prevenção a Golpes Digitais. Material educativo gratuito desenvolvido por Katyanne Roberta Ramos Nunes, estudante de Ciência da Computação da Universidade Paulista (UNIP), como atividade de extensão universitária.",
+    "category": "Extensão universitária",
+    "date": "",
+    "file": "arquivos/Navegando_Com_Seguranca_E-Book.pdf",
+    "evaluationUrl": "https://forms.gle/C4iWyQznNFJfQrxA7",
+    "details": [
+      {
+        "label": "Público-alvo",
+        "value": "Idosos, famílias e comunidade em geral."
+      },
+      {
+        "label": "Temas",
+        "value": "Cibersegurança, golpes no WhatsApp, Pix, e-mail, proteção de senhas e prevenção de fraudes digitais."
+      },
+      {
+        "label": "ODS relacionados",
+        "value": "ODS 4 — Educação de Qualidade; ODS 16 — Paz, Justiça e Instituições Eficazes."
+      }
+    ]
   }
 ]
