@@ -285,6 +285,120 @@ p {
   font-weight: 700;
 }
 
+.extension-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(1 118 211 / 12%), var(--color-surface) 55%);
+  box-shadow: var(--shadow-card);
+}
+
+.extension-intro h2 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.extension-subtitle {
+  margin-bottom: 1rem;
+  color: var(--color-accent-secondary);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.extension-intro > p:not(.eyebrow, .extension-subtitle) {
+  color: var(--color-muted);
+}
+
+.extension-details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.extension-details dt {
+  color: var(--color-accent-secondary);
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.extension-details dd {
+  margin: 0.1rem 0 0;
+  color: var(--color-ink);
+}
+
+.ebook-button {
+  min-height: 3rem;
+  border-radius: 0.7rem;
+  text-align: center;
+}
+
+.evaluation-panel {
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid #347a59;
+  border-radius: 0.9rem;
+  background: linear-gradient(155deg, #173b34, #172b35 78%);
+}
+
+.evaluation-heading {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
+}
+
+.evaluation-icon {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.15rem;
+  color: #63d68b;
+}
+
+.evaluation-heading h3 {
+  margin-bottom: 0;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.3;
+}
+
+.evaluation-panel > p {
+  color: var(--color-muted);
+}
+
+.evaluation-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #63d68b;
+  border-radius: 0.65rem;
+  color: #fff;
+  background: #216b47;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.evaluation-button:hover {
+  transform: translateY(-1px);
+  color: #fff;
+  background: #2e855b;
+}
+
+.evaluation-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+}
+
 .projects-section {
   padding-block: clamp(3rem, 7vw, 5.5rem);
 }
@@ -553,13 +667,19 @@ p {
 
   .project-controls,
   .project-grid,
-  .home-areas {
+  .home-areas,
+  .extension-feature {
     grid-template-columns: 1fr;
   }
 
   .project-grid,
-  .home-areas {
+  .home-areas,
+  .extension-feature {
     gap: 1rem;
+  }
+
+  .extension-feature {
+    margin-top: 1.75rem;
   }
 
   .main-nav {
