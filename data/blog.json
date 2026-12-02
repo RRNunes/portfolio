@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "titulo": "Meu primeiro projeto",
+    "categoria": "Desenvolvimento",
+    "data": "2026-12-01",
+    "descricao": "Descrição do projeto",
+    "imagem": "assets/images/projeto.jpg",
+    "link": "projects/meu-projeto.html"
+  }
+]
